@@ -7,7 +7,6 @@ using UnityEngine.UIElements;
 
 public class ObjectPool<T> where T: MonoBehaviour
 {
-    public static ObjectPool<T> ObjectPoolInstance;
     private List<T> _pooledObjects;
     private GameObject _prefabToPool;
     private int _poolSize;
