@@ -18,6 +18,11 @@ public class Reservoir : MonoBehaviour
         Projectile.HitPlayer += AddDamage;
     }
 
+    private void OnDestroy()
+    {
+        Projectile.HitPlayer -= AddDamage;
+    }
+
     private void OnDisable()
     {
         StopCoroutine(IncreaseHealth());

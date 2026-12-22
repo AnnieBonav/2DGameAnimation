@@ -17,6 +17,11 @@ namespace RotatingWorld
             XolotlController.ShakeCamera += Activate;
         }
 
+        private void OnDestroy()
+        {
+            XolotlController.ShakeCamera -= Activate;
+        }
+
         private void Activate()
         {
             if (!_shake) return;

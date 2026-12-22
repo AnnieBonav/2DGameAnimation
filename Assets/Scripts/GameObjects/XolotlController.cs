@@ -43,6 +43,12 @@ namespace RotatingWorld
             Reservoir.PlayerDied += DidNotCompletePuzzle;
         }
 
+        private void OnDestroy()
+        {
+            ExitPlate.TouchedExitPlate -= CompletedPuzzle;
+            Reservoir.PlayerDied -= DidNotCompletePuzzle;
+        }
+
         private void Start()
         {
             _animationState = _skeletonAnimation.AnimationState;
@@ -88,7 +94,21 @@ namespace RotatingWorld
         
         public void OnJump(InputValue value)
         {
+            if (!OnGround()) return;
             _rb.AddForce(new Vector2(0, _jumpForce));
+        }
+
+        private readonly ContactPoint2D[] _contacts = new ContactPoint2D[8];
+
+        // On the ground when something is touching Xolotl from below.
+        private bool OnGround()
+        {
+            int count = _rb.GetContacts(_contacts);
+            for (int i = 0; i < count; i++)
+            {
+                if (_contacts[i].point.y < _rb.worldCenterOfMass.y) return true;
+            }
+            return false;
         }
         public void OnRotate(InputValue value)
         {

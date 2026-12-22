@@ -14,6 +14,11 @@ public class ExitPlate : MonoBehaviour
         this.gameObject.SetActive(false);
     }
 
+    private void OnDestroy()
+    {
+        Level.CompletedPuzzle -= Activate;
+    }
+
     private void Activate()
     {
         this .gameObject.SetActive(true);

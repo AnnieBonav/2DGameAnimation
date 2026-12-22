@@ -1,6 +1,5 @@
 using System;
 using TMPro;
-using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -72,6 +71,12 @@ public class Level : MonoBehaviour
         _playerInput = GetComponent<PlayerInput>();
         ExitPlate.TouchedExitPlate += DeactivateInput;
         ResetVariables();
+    }
+
+    private void OnDestroy()
+    {
+        Boundary.OnBoundaryCollision -= CheckBoundaries;
+        ExitPlate.TouchedExitPlate -= DeactivateInput;
     }
 
     private void Start()

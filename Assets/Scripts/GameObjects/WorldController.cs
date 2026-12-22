@@ -21,6 +21,11 @@ namespace RotatingWorld
             ExitPlate.TouchedExitPlate += CompletedPuzzle;
 
         }
+        private void OnDestroy()
+        {
+            ExitPlate.TouchedExitPlate -= CompletedPuzzle;
+        }
+
         private void FixedUpdate()
         {
             float rotationChange = _movement.x * _rotationSpeed * Time.deltaTime;
